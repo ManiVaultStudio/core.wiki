@@ -17,3 +17,8 @@
 
 **Scatterplot**
 * Fix cross scatterplot selection for all derived data and subsets
+
+**GUI**
+* The settings widgets for analysis plugins are now organized in an accordion widget.
+* Analysis plugins can report analaysis progress message in the accordion section toggle button
+* Advanced docking layout with visual cues
