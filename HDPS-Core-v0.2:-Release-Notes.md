@@ -17,8 +17,10 @@
 
 **Scatterplot**
 * Fix cross scatterplot selection for all derived data and subsets
+* Add selection modalities: brushing, lasso and polygon
+* Responsive toolbar
 
 **GUI**
 * The settings widgets for analysis plugins are now organized in an accordion widget.
-* Analysis plugins can report analaysis progress message in the accordion section toggle button
+* Analysis plugins can report analysis progress message in the accordion section header
 * Advanced docking layout with visual cues
