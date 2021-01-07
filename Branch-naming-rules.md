@@ -25,7 +25,7 @@ HDPS/**<your_plugin_name>**:release/core_**<core_version>**/**<plugin_version>**
 
 _Example: HDPS/ScatterPlotPlugin:release/core_0.1/1.0_
 
-## Reasons for streamlining branching
+## Reasons for branch naming rules
 CI: synchronized branch names > automatic build dependency
 Transparency: plugin is comp. with which core version?
 Ease of develop for features (new features)
