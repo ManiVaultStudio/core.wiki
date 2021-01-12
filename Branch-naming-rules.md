@@ -1,5 +1,5 @@
 ## Introduction
-HDPS is a multi-platform application, and therefore the [CI](Continuous-integration-overview) builds on multiple platforms. For successful builds, your plugin has a dependency on a specific HDPS/core [version](HDPS-core-API-versioning). This dependency is made explicit in the various branch names.
+HDPS is a multi-platform application, and therefore the [CI](Continuous-integration-overview) builds on multiple platforms. For successful builds, your plugin has a dependency on a specific [HDPS/core](https://github.com/hdps/core) [version](HDPS-core-API-versioning). This dependency is made explicit in the various branch names.
 
 ## Rules for feature branches
 
