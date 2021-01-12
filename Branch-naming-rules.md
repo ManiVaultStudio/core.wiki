@@ -4,9 +4,9 @@ HDPS is a multi-platform application, and therefore the [CI](Continuous-integrat
 ## Rules for feature branches
 
 ### I want to develop a common feature that changes the core and one (or more) plugin(s) simultaneously:
-HDPS/core:feature/**<new_feature_name>**
-HDPS/**<plugin_a>**:feature/**<new_feature_name>**
-HDPS/**<plugin_b>**:feature/**<new_feature_name>**
+HDPS/core:feature/**<new_feature_name>**  
+HDPS/**<plugin_a>**:feature/**<new_feature_name>**  
+HDPS/**<plugin_b>**:feature/**<new_feature_name>** (optional)
 
 ### I want to develop a new plugin feature without altering the core:
 HDPS/**<your_plugin_name>**:feature/**<new_feature_name>**
