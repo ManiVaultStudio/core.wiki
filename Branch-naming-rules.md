@@ -1,7 +1,12 @@
 ## Introduction
 HDPS is a multi-platform application, and therefore the [CI](Continuous-integration-overview) builds on multiple platforms. For successful builds, your plugin has a dependency on a specific HDPS/core [version](HDPS-core-API-versioning). This dependency is made explicit in the various branch names.
 
-## Rules
+## Rules for feature branches
+
+### I want to develop a common feature that changes the core and one (or more) plugin(s) simultaneously:
+HDPS/core:feature/**<new_feature_name>**
+HDPS/**<plugin_a>**:feature/**<new_feature_name>**
+HDPS/**<plugin_b>**:feature/**<new_feature_name>**
 
 ### I want to develop a new plugin feature without altering the core:
 HDPS/**<your_plugin_name>**:feature/**<new_feature_name>**
@@ -12,6 +17,8 @@ _Note: The latest version of the core is used as a dependency in CI_
 HDPS/**<your_plugin_name>**:feature/core_**<core_version>**/**<new_feature_name>**
 
 _Example: HDPS/ScatterPlotPlugin:feature/core_0.1/add_selection_tool_
+
+## Rules for release branches
 
 ### I want to release a specific version of the core:
 HDPS/core:release/**<core_version>**
