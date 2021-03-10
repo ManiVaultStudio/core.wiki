@@ -7,5 +7,5 @@
     * [Branch Naming](https://github.com/hdps/core/wiki/Branch-naming-rules)
     * [Core API Versioning](https://github.com/hdps/core/wiki/HDPS-core-API-versioning)
     * [Plugin Versioning](https://github.com/hdps/core/wiki/HDPS-plugin-versioning)
-  * [Release Notes](https://github.com/hdps/core/release-notes)
+  * [Release Notes](https://github.com/hdps/core/wiki/Release-Notes)
     * [Core 0.2](https://github.com/hdps/core/wiki/HDPS-Core-v0.2:-Release-Notes)
