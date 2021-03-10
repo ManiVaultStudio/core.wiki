@@ -1,0 +1,1 @@
+The list of major changes of from the current and past core versions are available here.
