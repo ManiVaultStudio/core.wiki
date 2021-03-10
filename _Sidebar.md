@@ -1,5 +1,5 @@
   * [Home](https://github.com/hdps/core/wiki)
-  * [Installation](https://github.com/hdps/core/installation)
+  * [Installation](https://github.com/hdps/core/wiki/Installation)
   * [Usage](https://github.com/hdps/core/usage)
     * [Data Structure](https://github.com/hdps/core/wiki/HDPS-Data-Structure)
   * [Conventions](https://github.com/hdps/core/conventions)
