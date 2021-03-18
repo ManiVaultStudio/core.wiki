@@ -16,16 +16,7 @@ The first step is to pull the repository from GitHub. You can do this in any way
 5. Now you can pull in the source files from the `master` branch by executing `git pull origin master`
 6. If you get a permission denied message on the last step be sure that you have an SSH-key pair and have added the public one to your GitHub account. See: https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
 
-### Building
-1. Launch CMake (available here: https://cmake.org/)
-2. In the source code field browse to the local folder from the last section (which contains CMakeLists.txt).
-3. In the build field copy the source code field but append `/Build` at the end. This will put all files necessary for building in the `Build` folder (it will create it if it doesn't exist).
-4. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
-5. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
-6. Press `Open Project` to launch the IDE and the project.
-
-# Compilation
-## Environment variables
+### Environment variables
 Building the plugin system library requires setting an environment variable to the directory where you would like the executable and library to be built.
 
 **On windows:**
@@ -44,6 +35,16 @@ Save, log out from the current user and log in again to have the changes take ef
 In a terminal enter: `nano .bash_profile`
 Move to the end of the file and add `export HDPS_INSTALL_DIR="path/to/your/hdps/folder"`
 Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
+
+### Building
+1. Launch CMake (available here: https://cmake.org/)
+2. In the source code field browse to the local folder from the last section (which contains CMakeLists.txt).
+3. In the build field copy the source code field but append `/Build` at the end. This will put all files necessary for building in the `Build` folder (it will create it if it doesn't exist).
+4. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
+5. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
+6. Press `Open Project` to launch the IDE and the project.
+
+# Compilation
 
 ## Windows
 1. At the top of Visual Studio set the build mode (where it says `Debug`) to `Release`.
