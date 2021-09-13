@@ -15,6 +15,7 @@ The first step is to pull the repository from GitHub. You can do this in any way
 5. Fetch all branches from the repository using `git fetch -a`
 5. Now you can pull in the source files from the `master` branch by executing `git pull origin master`
 6. If you get a permission denied message on the last step be sure that you have an SSH-key pair and have added the public one to your GitHub account. See: https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
+7. Initialize submodules by running the following GIT command: `git submodule update --init --recursive
 
 ### Environment variables
 Building the plugin system library requires setting an environment variable to the directory where you would like the executable and library to be built.
