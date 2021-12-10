@@ -17,7 +17,7 @@ Example with **core**, **plugin_a** and **plugin_b** - use synchronized feature 
 --- | --- 
 | HDPS/**<your_plugin_name>** | feature/**<new_feature_name>** |
 
-_Note: In this case the latest version of the core on master/main will be used is used as the core dependency in CI_
+_Note: In this case the latest version of the core on master/main will be used as the core dependency in CI_
 
 ### I want to develop a plugin feature for a specific core version (without altering the core):
 
