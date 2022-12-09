@@ -1,6 +1,7 @@
   * [Home](https://github.com/hdps/core/wiki)
   * [Installation](https://github.com/hdps/core/wiki/Installation)
   * [Usage](https://github.com/hdps/core/usage)
+    * [Core interface](https://github.com/hdps/core/wiki/CoreInterface)
     * [Data Structure](https://github.com/hdps/core/wiki/HDPS-Data-Structure)
   * [Conventions](https://github.com/hdps/core/conventions)
     * [Continuous Integration](https://github.com/hdps/core/wiki/Continuous-integration-overview)
