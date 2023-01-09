@@ -1,10 +1,10 @@
 ## Breakdown of the core API
 The core interface class provides all functionality to manage:
+* Actions
 * Data and data hierarchy
-* Layout
+* Workspaces
 * Projects
 * Plugins
-* Actions
 * Settings
 ## Access to core managers
 Access to the various manager is facilitated with convenience functions in the `hdps` namespace (requires the `CoreInterface.h` header):
