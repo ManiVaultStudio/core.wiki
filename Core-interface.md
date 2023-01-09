@@ -7,6 +7,7 @@ The core interface class provides all functionality to manage:
 * Actions
 * Settings
 ## Access to core managers
+Access to the various manager is facilitated with convenience functions in the `hdps` namespace (requires the `CoreInterface.h` header).
 * Reference to the actions manager: `hdps::actionsManager()`
 * Reference to the plugin manager: `hdps::pluginManager()`
 * Reference to the data manager: `hdps::dataManager()`
