@@ -2,8 +2,19 @@
 The core interface class provides all functionality to manage:
 * Data and data hierarchy
 * Layout
+* Projects
 * Plugins
+* Actions
+* Settings
 ## Obtaining a pointer to the core interface
 There are two ways to obtain access to the core
 * From within a plugin, each plugin has a `_core` member which points to the core
 * Globally by calling `Application::core()` (requires include: `#include <Application.h>`)
+## Access to core managers
+* Reference to the actions manager: `hdps::actionsManager()`
+* Reference to the plugin manager: `hdps::pluginManager()`
+* Reference to the data manager: `hdps::dataManager()`
+* Reference to the data hierarchy manager: `hdps::dataHierarchyManager()`
+* Reference to the workspace manager: `hdps::workspaceManager()`
+* Reference to the project manager: `hdps::projectManager()`
+* Reference to the settings manager: `hdps::settingsManager()`
