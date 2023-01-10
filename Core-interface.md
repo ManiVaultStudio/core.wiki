@@ -12,6 +12,7 @@ Access to the various manager is facilitated with convenience functions in the `
 * Reference to the plugin manager: `hdps::plugins()`
 * Reference to the data manager: `hdps::dataManager()`
 * Reference to the data hierarchy manager: `hdps::dataHierarchy()`
+* Reference to the event manager: `hdps::events()`
 * Reference to the workspace manager: `hdps::workspaces()`
 * Reference to the project manager: `hdps::projects()`
 * Reference to the settings manager: `hdps::settings()`
