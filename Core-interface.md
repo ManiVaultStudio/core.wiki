@@ -2,6 +2,7 @@
 The core interface class provides all functionality to manage:
 * Actions
 * Data and data hierarchy
+* Events
 * Workspaces
 * Projects
 * Plugins
