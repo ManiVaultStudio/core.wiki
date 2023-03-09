@@ -59,6 +59,23 @@ Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 ## Linux | Mac
 This depends on your IDE / compiler. Follow their instructions for compiling source code.
 
+### Ubuntu 22.10
+Using gcc 12.2.0 and cmake 3.24.2, first install dependencies:
+```
+apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev libqt6core5compat6-dev zlib1g libxkbcommon-dev libtbb-dev
+```
+Then build:
+```
+mkdir build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+
+There are additional dependencies for running:
+```
+apt install qt6-wayland
+```
+
 ## Notes
 After first time compiling on macOS it might be necessary to manually moc the MainWindow.ui file:
 
