@@ -2,7 +2,7 @@
 ### Requirements
 * Git (https://git-scm.com/)
 * CMake 3.12+ (https://cmake.org/)
-* Qt 5.15.1 (https://www.qt.io/download)
+* Qt 6.3.1 (https://www.qt.io/download)
 * Visual Studio 2017+ (Windows https://visualstudio.microsoft.com/downloads/)
 
 ### Setting up
