@@ -3,7 +3,7 @@
 * Git (https://git-scm.com/)
 * CMake 3.12+ (https://cmake.org/)
 * Qt 6.3.1 (https://www.qt.io/download)
-* Visual Studio 2017+ (Windows https://visualstudio.microsoft.com/downloads/)
+* For Windows: Visual Studio 2017+ (https://visualstudio.microsoft.com/downloads/)
 
 ### Setting up
 The first step is to pull the repository from GitHub. You can do this in any way you like, but here is one possible way:
