@@ -3,7 +3,9 @@
 * Git (https://git-scm.com/)
 * CMake 3.12+ (https://cmake.org/)
 * Qt 6.3.1 (https://www.qt.io/download)
-* For Windows: Visual Studio 2017+ (https://visualstudio.microsoft.com/downloads/)
+* Zlib 1.2.8+ (https://www.zlib.net/)
+* A C++17 compatible compiler
+    * For Windows: Visual Studio 2019+ (https://visualstudio.microsoft.com/downloads/)
 
 ### Setting up
 The first step is to pull the repository from GitHub. You can do this in any way you like, but here is one possible way:
