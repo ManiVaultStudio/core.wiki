@@ -8,7 +8,11 @@
     * For Windows: Visual Studio 2019+ (https://visualstudio.microsoft.com/downloads/)
 
 ### Setting up
-The first step is to pull the repository from GitHub. You can do this in any way you like, but here is one possible way:
+The first step is to pull the repository from GitHub. You can do this in any way you like, but here are two possible ways:
+
+`git clone --recurse-submodule git@github.com:hdps/core.git`
+
+OR
 
 1. Create a local folder for the project on your computer
 2. Go into the folder and open GitBash or a terminal with git enabled
