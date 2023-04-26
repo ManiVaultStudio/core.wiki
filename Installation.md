@@ -73,7 +73,7 @@ apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-
 Then build:
 ```
 mkdir build
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles"
 cmake --build build --config Release
 ```
 
