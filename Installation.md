@@ -83,6 +83,7 @@ mkdir build
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles"
 cmake --build build --config Release
 ```
+Depending on your memory constraints, you can always append `-j N` with N as the number of parallel build jobs to the last command.
 
 There are additional dependencies for running:
 ```
