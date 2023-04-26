@@ -24,7 +24,8 @@ OR
 7. Initialize submodules by running the following GIT command: `git submodule update --init --recursive`
 
 ### Environment variables
-Building the plugin system library requires setting an environment variable to the directory where you would like the executable and library to be built.
+Building the plugin system library requires setting an installation path where you would like the executable and library to be installed to.
+This can be done via an environment variable `HDPS_INSTALL_DIR` or cmake variable `INSTALL_DIR` pointing to the install directory 
 
 **On windows:**
 Press WindowsKey + Break to open the System window, and click on "Advanced system settings"
