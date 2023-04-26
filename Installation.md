@@ -1,7 +1,7 @@
 # Locally Build HDPS
 ## Requirements
 * Git (https://git-scm.com/)
-* CMake 3.12+ (https://cmake.org/)
+* CMake 3.17+ (https://cmake.org/)
 * Qt 6.3.1 (https://www.qt.io/download)
 * Zlib 1.2.8+ (https://www.zlib.net/)
 * A C++17 compatible compiler
