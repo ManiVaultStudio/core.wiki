@@ -1,4 +1,4 @@
-# Building
+# Locally Build HDPS
 ## Requirements
 * Git (https://git-scm.com/)
 * CMake 3.12+ (https://cmake.org/)
