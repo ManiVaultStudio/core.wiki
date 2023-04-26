@@ -47,7 +47,7 @@ In a terminal enter: `nano .bash_profile`
 Move to the end of the file and add `export HDPS_INSTALL_DIR="path/to/your/hdps/folder"`
 Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 
-## Building
+## Project configuration
 1. Launch CMake (available here: https://cmake.org/)
 2. In the source code field browse to the local folder from the last section (which contains CMakeLists.txt).
 3. In the build field copy the source code field but append `/Build` at the end. This will put all files necessary for building in the `Build` folder (it will create it if it doesn't exist).
