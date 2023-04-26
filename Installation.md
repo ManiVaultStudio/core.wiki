@@ -1,5 +1,5 @@
 # Building
-### Requirements
+## Requirements
 * Git (https://git-scm.com/)
 * CMake 3.12+ (https://cmake.org/)
 * Qt 6.3.1 (https://www.qt.io/download)
@@ -7,7 +7,7 @@
 * A C++17 compatible compiler
     * For Windows: Visual Studio 2019+ (https://visualstudio.microsoft.com/downloads/)
 
-### Setting up
+## Setting up
 The first step is to pull the repository from GitHub. You can do this in any way you like, but here are two possible ways:
 
 `git clone --recurse-submodule git@github.com:hdps/core.git`
@@ -23,9 +23,12 @@ OR
 6. If you get a permission denied message on the last step be sure that you have an SSH-key pair and have added the public one to your GitHub account. See: https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
 7. Initialize submodules by running the following GIT command: `git submodule update --init --recursive`
 
-### Environment variables
+## Install location
 Building the plugin system library requires setting an installation path where you would like the executable and library to be installed to.
 This can be done via an environment variable `HDPS_INSTALL_DIR` or cmake variable `INSTALL_DIR` pointing to the install directory 
+
+### Setting system wide install location
+It can be useful to set an environment variable `HDPS_INSTALL_DIR` that will automatically be used by the core and all plugins (that implement its usage). If you manually set the cmake variable `INSTALL_DIR` during configuration, you can skip this step.
 
 **On windows:**
 Press WindowsKey + Break to open the System window, and click on "Advanced system settings"
@@ -44,7 +47,7 @@ In a terminal enter: `nano .bash_profile`
 Move to the end of the file and add `export HDPS_INSTALL_DIR="path/to/your/hdps/folder"`
 Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 
-### Building
+## Building
 1. Launch CMake (available here: https://cmake.org/)
 2. In the source code field browse to the local folder from the last section (which contains CMakeLists.txt).
 3. In the build field copy the source code field but append `/Build` at the end. This will put all files necessary for building in the `Build` folder (it will create it if it doesn't exist).
@@ -52,21 +55,22 @@ Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 5. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
 6. Press `Open Project` to launch the IDE and the project.
 
-# Compilation
+## Compilation
 
-## Windows
+### Windows
 1. At the top of Visual Studio set the build mode (where it says `Debug`) to `Release`.
 2. Right click the solution and press `Build Solution`, if this does not produce errors, continue to the next step.
 2. Right click the project `HDPS` in the Solution Explorer and select Set as StartUp Project.
 3. Right click the project again and select Properties.
-4. In the Configuration Properties -> Debugging set the `Command` to `HDPS.exe`. Set the `Working Directory` to `$(HDPS_INSTALL_DIR)/Release`.
-5. Press Apply and OK and right click the project in the Solution Explorer and press Build.
-6. If all is well the build should succeed and if you run the project with Ctrl+F5 it will launch `HDPS.exe`.
+<!-- This is done automatically now -->
+<!-- 3.5. In the Configuration Properties -> Debugging set the `Command` to `HDPS.exe`. Set the `Working Directory` to `$(HDPS_INSTALL_DIR)/Release`.  -->
+4. Press Apply and OK and right click the project in the Solution Explorer and press Build.
+5. If all is well the build should succeed and if you run the project with Ctrl+F5 it will launch `HDPS.exe`.
 
-## Linux | Mac
+### Linux | Mac
 This depends on your IDE / compiler. Follow their instructions for compiling source code.
 
-### Ubuntu 22.10
+#### Ubuntu 22.10
 Using gcc 12.2.0 and cmake 3.24.2, first install dependencies:
 ```
 apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev libqt6core5compat6-dev zlib1g libxkbcommon-dev libtbb-dev
