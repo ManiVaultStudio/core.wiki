@@ -5,12 +5,12 @@
 * Qt 6.3.1 (https://www.qt.io/download)
 * Zlib 1.2.8+ (https://www.zlib.net/)
 * A C++17 compatible compiler
-    * For Windows: Visual Studio 2019+ (https://visualstudio.microsoft.com/downloads/)
+    * For Windows: Visual Studio 2019 or 2022 (https://visualstudio.microsoft.com/downloads/)
 
 ## Setting up
 The first step is to pull the repository from GitHub. You can do this in any way you like, but here are two possible ways:
 
-`git clone --recurse-submodule git@github.com:hdps/core.git`
+`git clone --recurse-submodule git@github.com:ManiVaultStudio/core.git`
 
 OR
 
