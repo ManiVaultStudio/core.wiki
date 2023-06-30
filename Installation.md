@@ -1,4 +1,7 @@
-# Locally Build HDPS
+# Locally Build ManiVault
+
+Note: Both code and setup instructions might still reference HDPS, the development name of ManiVault
+
 ## Requirements
 * Git (https://git-scm.com/)
 * CMake 3.17+ (https://cmake.org/)
@@ -17,7 +20,7 @@ OR
 1. Create a local folder for the project on your computer
 2. Go into the folder and open GitBash or a terminal with git enabled
 3. Execute the command `git init` to initialize the Git repository
-4. Execute the command `git remote add origin git@github.com:hdps/core.git` to link your local repository to the remote GitHub one.
+4. Execute the command `git remote add origin git@github.com:ManiVaultStudio/core.git` to link your local repository to the remote GitHub one.
 5. Fetch all branches from the repository using `git fetch -a`
 5. Now you can pull in the source files from the `master` branch by executing `git pull origin master`
 6. If you get a permission denied message on the last step be sure that you have an SSH-key pair and have added the public one to your GitHub account. See: https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
@@ -39,12 +42,12 @@ Press OK in all windows.
 
 **On linux:**
 In terminal enter: `sudo -H gedit /etc/environment`
-Add a line into this file saying `HDPS_INSTALL_DIR="path/to/your/hdps/folder"`
+Add a line into this file saying `HDPS_INSTALL_DIR="path/to/your/ManiVault/folder"`
 Save, log out from the current user and log in again to have the changes take effect.
 
 **On mac:**
 In a terminal enter: `nano .bash_profile`
-Move to the end of the file and add `export HDPS_INSTALL_DIR="path/to/your/hdps/folder"`
+Move to the end of the file and add `export HDPS_INSTALL_DIR="path/to/your/ManiVault/folder"`
 Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 
 ## Project configuration
@@ -96,5 +99,5 @@ After first time compiling on macOS it might be necessary to manually moc the Ma
 `uic MainWindow.ui -o ui_MainWindow.h`  
 `mv ui_MainWindow.h ../Build/`
 
-HDPS might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
+ManiVaultStudio might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
 https://pureinfotech.com/set-gpu-app-windows-10/
