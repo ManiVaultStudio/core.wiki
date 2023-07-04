@@ -75,10 +75,11 @@ Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 ### Linux | Mac
 This depends on your IDE / compiler. Follow their instructions for compiling source code.
 
-#### Ubuntu 22.10
-Using gcc 12.2.0 and cmake 3.24.2, first install dependencies:
+#### Ubuntu 23.04
+Tried using gcc 12.2.0 and cmake 3.26.4. 
+First install dependencies:
 ```
-apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev libqt6core5compat6-dev zlib1g libxkbcommon-dev libtbb-dev
+apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-svg-dev qt6-5compat-dev zlib1g libxkbcommon-dev libtbb-dev
 ```
 Then build:
 ```
