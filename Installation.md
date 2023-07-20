@@ -5,7 +5,7 @@ Note: Both code and setup instructions might still reference HDPS, the developme
 ## Requirements
 * Git (https://git-scm.com/)
 * CMake 3.17+ (https://cmake.org/)
-* Qt 6.3.1 (https://www.qt.io/download), additional libraries: Qt WebEngine
+* Qt 6.3.1 (https://www.qt.io/download), additional libraries: Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatability Module
 * Zlib 1.2.8+ (https://www.zlib.net/)
 * A C++17 compatible compiler
     * For Windows: Visual Studio 2019 or 2022 (https://visualstudio.microsoft.com/downloads/)
