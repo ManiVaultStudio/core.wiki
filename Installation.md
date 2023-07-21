@@ -51,12 +51,20 @@ Move to the end of the file and add `export HDPS_INSTALL_DIR="path/to/your/ManiV
 Press `Ctrl+X` to exit, `Y` for saving the buffer, and restart the terminal.
 
 ## Project configuration
+
+### Windows-specific
+To fully set up Qt:
+- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.3.2\msvc2019_64\`) so that CMake can link ManiVault to Qt for a successful build.
+- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.3.2\msvc2019_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
+
+### CMake GUI
 1. Launch CMake (available here: https://cmake.org/)
 2. In the source code field browse to the local folder from the last section (which contains CMakeLists.txt).
 3. In the build field copy the source code field but append `/Build` at the end. This will put all files necessary for building in the `Build` folder (it will create it if it doesn't exist).
-4. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
-5. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
-6. Press `Open Project` to launch the IDE and the project.
+4. Define a `ZLIB_ROOT` variable pointing to the Zlib installation.
+5. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
+6. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
+7. Press `Open Project` to launch the IDE and the project.
 
 ## Compilation
 
