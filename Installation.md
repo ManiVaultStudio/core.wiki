@@ -85,7 +85,7 @@ This depends on your IDE / compiler. Follow their instructions for compiling sou
 
 #### Ubuntu 23.04
 Tried using gcc 12.2.0 and cmake 3.26.4. 
-First install dependencies:
+First install dependencies (building infrastructure (gcc, cmake), Qt packages, zlib):
 ```
 apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-5compat-dev zlib1g libxkbcommon-dev libtbb-dev
 ```
