@@ -29,7 +29,7 @@ sudo apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-pri
 
 There are additional dependencies for running:
 ```
-apt install qt6-wayland qt6-svg-dev 
+sudo apt install qt6-wayland qt6-svg-dev 
 ```
 
 ## Project configuration
