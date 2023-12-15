@@ -1,6 +1,11 @@
 # Locally Build ManiVault
 
-## Requirements
+You can download ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
+
+`git clone --recurse-submodule git@github.com:ManiVaultStudio/core.git`
+
+## Dependencies
+Be sure to install all dependencies before building ManiVault:
 * Git (https://git-scm.com/)
 * CMake 3.17+ (https://cmake.org/)
 * Qt 6.3.1+ (https://www.qt.io/download), additional libraries: Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module
@@ -9,13 +14,6 @@
     * For Windows: Visual Studio 2019 or 2022 (https://visualstudio.microsoft.com/downloads/)
     * For Mac: Xcode 12.4 with Apple Clang 12 or newer
     * For Linux: gcc 10 or newer
-
-## Downloading the source code
-You can pull ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
-
-`git clone --recurse-submodule git@github.com:ManiVaultStudio/core.git`
-
-## Dependencies
 
 ### Windows-specific
 To fully set up Qt:
