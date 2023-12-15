@@ -1,7 +1,5 @@
 # Locally Build ManiVault
 
-Note: Both code and setup instructions might still reference HDPS, the development name of ManiVault
-
 ## Requirements
 * Git (https://git-scm.com/)
 * CMake 3.17+ (https://cmake.org/)
@@ -13,7 +11,7 @@ Note: Both code and setup instructions might still reference HDPS, the developme
     * For Linux: gcc 10 or newer
 
 ## Downloading the source code
-You pull ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
+You can pull ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
 
 `git clone --recurse-submodule git@github.com:ManiVaultStudio/core.git`
 
@@ -72,10 +70,11 @@ cmake --build build --config Release
 Depending on your memory constraints, you can always append `-j N` with e.g. N=4 as the number of parallel build jobs to the last command or use another generator like e.g. `-G "Ninja"`.
 
 ## Notes
-After first time compiling on macOS it might be necessary to manually moc the MainWindow.ui file:
-
-`uic MainWindow.ui -o ui_MainWindow.h`  
-`mv ui_MainWindow.h ../Build/`
-
-ManiVaultStudio might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
+- Note: Both code and setup instructions might still reference HDPS, the development name of ManiVault.
+- After first time compiling on macOS it might be necessary to manually moc the MainWindow.ui file:
+```
+uic MainWindow.ui -o ui_MainWindow.h
+mv ui_MainWindow.h ../Build/
+```
+- ManiVaultStudio might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
 https://pureinfotech.com/set-gpu-app-windows-10/
