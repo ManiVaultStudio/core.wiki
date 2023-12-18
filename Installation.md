@@ -23,13 +23,26 @@ To fully set up Qt:
 ### Linux-specific
 Tried on Ubuntu 23.04 using gcc 12.2.0 and CMake 3.26.4. 
 Install build dependencies (building infrastructure, Qt packages, zlib):
-```
+```bash
 sudo apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-5compat-dev zlib1g libxkbcommon-dev libtbb-dev
 ```
 
 There are additional dependencies for running:
-```
+```bash
 sudo apt install qt6-wayland qt6-svg-dev 
+```
+
+### Building zlib
+zlib builds well on MacOS, Linux and Windows. Make sure to build and install both Debug and Release libraries, with build steps depending on your OS and build environment similar to:
+```bash
+git clone https://github.com/madler/zlib.git
+cd zlib
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=`/home/USERNAME/zlib_install/` -DCMAKE_BUILD_TYPE=Release ..
+make && make install
+cmake -DCMAKE_INSTALL_PREFIX=`/home/USERNAME/zlib_install/` -DCMAKE_BUILD_TYPE=Debug..
+make && make install
 ```
 
 ## Project configuration
@@ -42,7 +55,7 @@ ManiVault uses CMake as it's build system. You'll need to set the variable `MV_I
 1. Launch the CMake GUI
 2. In the source code field browse to the local folder to which you cloned the ManiVault core repo, e.g. `D:/Documents/ManiVault/core`
 3. In the build field copy the source code field but append `/Build` at the end. This will generate a new folder for all files necessary for building the project.
-4. Set the `MV_INSTALL_DIR` variable to your install directory and define a `ZLIB_ROOT` variable pointing to the Zlib installation (the latter might be automatically found during configuration, e.g. on Linux).
+4. Set the `MV_INSTALL_DIR` variable to your install directory and define a `ZLIB_ROOT` variable pointing to the Zlib installation. The latter might be automatically found during configuration, e.g. on Linux; when building zlib yourself use the same directory here as your used above as the install prefix, e.g. `/home/USERNAME/zlib_install/` or `D:/Documents/zlib_install/`.
 5. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
 6. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
 7. Press `Open Project` to launch the IDE and the project.
@@ -60,7 +73,7 @@ You selected Visual Studio as the generator in the CMake GUI. After opening the 
 ### Linux
 Tried on Ubuntu 23.04 using gcc 12.2.0 and CMake 3.26.4. 
 In the cloned ManiVault core folder:
-```
+```bash
 mkdir build
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMV_INSTALL_DIR=/home/USERNAME/ManiVault/install -G "Unix Makefiles"
 cmake --build build --config Release
@@ -70,7 +83,7 @@ Depending on your memory constraints, you can always append `-j N` with e.g. N=4
 ## Notes
 - Note: Both code and setup instructions might still reference HDPS, the development name of ManiVault.
 - After first time compiling on macOS it might be necessary to manually moc the MainWindow.ui file:
-```
+```bash
 uic MainWindow.ui -o ui_MainWindow.h
 mv ui_MainWindow.h ../Build/
 ```
