@@ -1,4 +1,3 @@
-## Introduction
 ManiVault is a multi-platform application, and therefore the [CI](Continuous-integration-overview) builds on multiple platforms. 
 
 If your plugin depends on a specific [ManiVaultStudio/core](https://github.com/ManiVaultStudio/core) version, this dependency has to be made explicit in the plugin branch name.
