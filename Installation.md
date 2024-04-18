@@ -2,14 +2,13 @@
 
 You can download ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
 
-`git clone --recurse-submodule git@github.com:ManiVaultStudio/core.git`
+`git clone git@github.com:ManiVaultStudio/core.git`
 
 ## Dependencies
 Be sure to install all dependencies before building ManiVault:
 * Git (https://git-scm.com/)
 * CMake 3.17+ (https://cmake.org/)
 * Qt 6.3.1+ (https://www.qt.io/download), additional libraries: Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module
-* Zlib 1.2.8+ (https://www.zlib.net/ or https://github.com/madler/zlib)
 * A C++17 compatible compiler
     * For Windows: Visual Studio 2019 or 2022 (https://visualstudio.microsoft.com/downloads/)
     * For Mac: Xcode 12.4 with Apple Clang 12 or newer
@@ -32,19 +31,6 @@ There are additional dependencies for running:
 sudo apt install qt6-wayland qt6-svg-dev 
 ```
 
-### Building zlib
-zlib builds well on MacOS, Linux and Windows. Make sure to build and install both Debug and Release libraries, with build steps depending on your OS and build environment similar to:
-```bash
-git clone https://github.com/madler/zlib.git
-cd zlib
-mkdir build
-cd build
-cmake -DCMAKE_INSTALL_PREFIX=`/home/USERNAME/zlib_install/` -DCMAKE_BUILD_TYPE=Release ..
-make && make install
-cmake -DCMAKE_INSTALL_PREFIX=`/home/USERNAME/zlib_install/` -DCMAKE_BUILD_TYPE=Debug..
-make && make install
-```
-
 ## Project configuration
 
 ### Install location
@@ -55,10 +41,12 @@ ManiVault uses CMake as it's build system. You'll need to set the variable `MV_I
 1. Launch the CMake GUI
 2. In the source code field browse to the local folder to which you cloned the ManiVault core repo, e.g. `D:/Documents/ManiVault/core`
 3. In the build field copy the source code field but append `/Build` at the end. This will generate a new folder for all files necessary for building the project.
-4. Set the `MV_INSTALL_DIR` variable to your install directory and define a `ZLIB_ROOT` variable pointing to the Zlib installation. The latter might be automatically found during configuration, e.g. on Linux; when building zlib yourself use the same directory here as your used above as the install prefix, e.g. `/home/USERNAME/zlib_install/` or `D:/Documents/zlib_install/`.
+4. Set the `MV_INSTALL_DIR` variable to your install directory.
 5. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
 6. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
 7. Press `Open Project` to launch the IDE and the project.
+
+> During step (4) you can define a `ZLIB_ROOT` variable pointing to a custom Zlib installation
 
 ## Compilation
 This depends on your IDE and compiler of choice. Here we give some exemplary setup instructions.
