@@ -5,14 +5,16 @@ You can download ManiVault's source code from the repository on GitHub in any wa
 `git clone git@github.com:ManiVaultStudio/core.git`
 
 ## Dependencies
-Be sure to install all dependencies before building ManiVault:
-* Git (https://git-scm.com/)
-* CMake 3.17+ (https://cmake.org/)
-* Qt 6.3.1+ (https://www.qt.io/download), additional libraries: Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module
-* A C++17 compatible compiler
-    * For Windows: Visual Studio 2019 or 2022 (https://visualstudio.microsoft.com/downloads/)
-    * For Mac: Xcode 12.4 with Apple Clang 12 or newer
-    * For Linux: gcc 10 or newer
+ManiVault uses [git](https://git-scm.com) and [CMake](https://cmake.org) for version control and as a meta-build system respectively.
+
+The main build dependency that you need to set up is [Qt 6.3.1+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module.
+
+ManiVault is written in C++17 and requires a compatible compiler:
+* For Windows: [Visual Studio](https://visualstudio.microsoft.com/downloads) 2019 or 2022
+* For Mac: Xcode 12.4 with Apple Clang 12 or newer
+* For Linux: gcc 10 or newer
+
+Several build-dependencies are downloaded during the CMake configuration and include: [zlib](https://github.com/madler/zlib), [QuaZip](https://github.com/stachenov/quazip), [Qt-Advanced-Docking-System](https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System) and [biovault_bfloat16](https://github.com/biovault/biovault_bfloat16). These are automatically set up and installed when compiling ManiVault.
 
 ### Windows-specific
 To fully set up Qt:
