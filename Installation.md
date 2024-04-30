@@ -1,4 +1,4 @@
-# Building ManiVault from source
+> This pages describes how to build ManiVault from source. If you want to simply download and install the application, you can find an installer [here](https://github.com/ManiVaultStudio/Releases/releases).
 
 You can download ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
 
