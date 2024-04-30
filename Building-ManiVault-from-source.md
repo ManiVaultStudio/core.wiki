@@ -1,5 +1,3 @@
-# Building ManiVault from source
-
 You can download ManiVault's source code from the repository on GitHub in any way you like, but the simplest is:
 
 `git clone git@github.com:ManiVaultStudio/core.git`
