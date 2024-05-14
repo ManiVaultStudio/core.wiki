@@ -43,7 +43,7 @@ ManiVault uses CMake as it's build system. You'll need to set the variable `MV_I
 1. Launch the CMake GUI
 2. In the source code field browse to the local folder to which you cloned the ManiVault core repo, e.g. `D:/Documents/ManiVault/core`
 3. In the build field copy the source code field but append `/Build` at the end. This will generate a new folder for all files necessary for building the project.
-4. Set the `MV_INSTALL_DIR` variable to your install directory.
+4. Set the `MV_INSTALL_DIR` variable to your install directory, e.g. `D:/Documents/ManiVault/install`.
 5. Press `Configure` and select the generator for your IDE of choice with the platform of `x64`. Press Finish to configure the project.
 6. A lot of red paths should now appear. Check that the ones pointing to Qt directories seem correct and then press `Generate` to generate the solution for your given IDE.
 7. Press `Open Project` to launch the IDE and the project.
