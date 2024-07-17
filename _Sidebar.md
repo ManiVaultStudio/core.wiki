@@ -8,5 +8,8 @@
     * [Branch Naming](https://github.com/ManiVaultStudio/core/wiki/Branch-naming-rules)
     * [Core API Versioning](https://github.com/ManiVaultStudio/core/wiki/HDPS-core-API-versioning)
     * [Plugin Versioning](https://github.com/ManiVaultStudio/core/wiki/HDPS-plugin-versioning)
+  * [Data plugins and dependencies](Data-Plugins-Dependencies)
+    * [Data plugin ci settings](Data-Plugin-CI)
+    * [Data plugin dependent plugin ci settings](Data-Plugin-Dependent)
   * [Release Notes](https://github.com/ManiVaultStudio/core/wiki/Release-Notes)
     * [Core 0.2](https://github.com/ManiVaultStudio/core/wiki/HDPS-Core-v0.2:-Release-Notes)
