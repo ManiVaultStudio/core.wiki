@@ -252,7 +252,6 @@ hdiutil convert "${DMG_TMP}" -format UDZO -imagekey zlib-level=9 -o "${DMG_FINAL
 # clean up
 rm -rf "${DMG_TMP}"
 rm -rf "${STAGING_DIR}"
-#rm -rf "${APP_NAME}.app"
 
 echo 'Signing.\n'
 codesign -s "Developer ID Application: INSERT DEVELOPER ID HERE" "${DMG_FINAL}"
