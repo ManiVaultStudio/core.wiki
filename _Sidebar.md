@@ -1,6 +1,6 @@
   * [Home](https://github.com/ManiVaultStudio/core/wiki)
   * [Installation](https://github.com/ManiVaultStudio/core/wiki/Installation)
-    * [macOS Signing](https://github.com/ManiVaultStudio/core/wiki/macOSSignin)
+    * [macOS Signing](https://github.com/ManiVaultStudio/core/wiki/macOS-Signing-Workflow)
   * [Usage](https://github.com/ManiVaultStudio/core/usage)
     * [Core interface](https://github.com/ManiVaultStudio/core/wiki/Core-interface)
     * [Data Structure](https://github.com/ManiVaultStudio/core/wiki/HDPS-Data-Structure)
