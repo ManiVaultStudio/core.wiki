@@ -38,27 +38,23 @@ If you do not already have those (e.g., in your local keychain on your Mac, crea
 
 all following steps are run in the MV_INSTALL/Release folder as indicated above
 
-`FIRSTNAME LASTNAME`: Name in the Developer account (I assume this is usually Firstname Lastname, but doublecheck)
-
-`TEAM_ID`: 10 digit alphanumeric team id, see your apple developer welcome mail
-
-`APPLE_ID`:  apple id used for the developer account (possibly any that is added to that account under appstore connect is also possible, many of the certificate steps above list a required role in the description, that role can be assigned to team members)
-
-`PASSWORD`: the password for that apple id (use an app password if two factor is enabled on the apple id)
-
-`SUBMISSION_ID`: created by submitting the app for notarization
+`FIRSTNAME LASTNAME`: Name in the Developer account (I assume this is usually Firstname Lastname, but doublecheck)\
+`TEAM_ID`: 10 digit alphanumeric team id, see your apple developer welcome mail\
+`APPLE_ID`:  apple id used for the developer account (possibly any that is added to that account under appstore connect is also possible, many of the certificate steps above list a required role in the description, that role can be assigned to team members)\
+`PASSWORD`: the password for that apple id (use an app password if two factor is enabled on the apple id)\
+`SUBMISSION_ID`: created by submitting the app for notarization\
 
 
-1. Deep signing the app
+1. Deep signing the app\
 `codesign --verbose --force --deep --timestamp -o runtime --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" ManiVault\ Studio.app`
 
-2. Webengine (see below for entitlements file), this is one line! the entitlements file is expected to be in the same folder in this command
+2. Webengine (see below for entitlements file), this is one line! the entitlements file is expected to be in the same folder in this command\
 `codesign --force --timestamp --verify --verbose --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --entitlements webengine.entitlements --options runtime ManiVault\ Studio.app/Contents/Frameworks/QtWebEngineCore.framework/Helpers/QtWebEngineProcess.app/Contents/MacOS/QtWebEngineProcess`
 
-3. Resign the app executable
+3. Resign the app executable\
 `codesign --force --timestamp --verify --verbose --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --options runtime ManiVault\ Studio.app/Contents/MacOS/ManiVault\ Studio`
 
-4. Sign all plugins in one batch
+4. Sign all plugins in one batch\
 `codesign --verbose --force --deep --timestamp -o runtime --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" Plugins/*`
 
 ##### Packaging
@@ -68,15 +64,15 @@ Package as dmg with `package.command` script. Run from within the Release folder
 
 ##### Notarization
 
-1. submit
+1. submit\
 `xcrun notarytool submit --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID ManiVault\ Studio.1.0.0.dmg`
 This will print thje SUBMISSION_ID to the command line
 
-2. check status
+2. check status\
 `xcrun notarytool info --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID SUBMISSION_ID`
 
-3. Once status shows "Accepted": Staple
-xcrun stapler staple ManiVault\ Studio.1.0.0.dmg
+3. Once status shows "Accepted": Staple\
+`xcrun stapler staple ManiVault\ Studio.1.0.0.dmg`
 
 ##### OPEN ISSUES:
 1. The embedded libquazip is missing a .0 at the end of the version
