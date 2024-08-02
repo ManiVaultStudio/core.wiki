@@ -20,7 +20,7 @@ This will install into the regular folder structure (license, Plugins, and app b
        ------------------------ ...
        |         |            |
     license   Plugins   ManiVault Studio.app
-After building, if not don automatically, collect all plugins in the above folder structure under Plugins 
+After building, if not done automatically, collect all plugins in the above folder structure under Plugins 
 
 ##### Signing Prerequisites
 
