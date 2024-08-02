@@ -39,9 +39,13 @@ If you do not already have those (e.g., in your local keychain on your Mac, crea
 all following steps are run in the MV_INSTALL/Release folder as indicated above
 
 `FIRSTNAME LASTNAME`: Name in the Developer account (I assume this is usually Firstname Lastname, but doublecheck)
+
 `TEAM_ID`: 10 digit alphanumeric team id, see your apple developer welcome mail
+
 `APPLE_ID`:  apple id used for the developer account (possibly any that is added to that account under appstore connect is also possible, many of the certificate steps above list a required role in the description, that role can be assigned to team members)
+
 `PASSWORD`: the password for that apple id (use an app password if two factor is enabled on the apple id)
+
 `SUBMISSION_ID`: created by submitting the app for notarization
 
 
