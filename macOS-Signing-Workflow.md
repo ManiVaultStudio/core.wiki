@@ -255,7 +255,7 @@ rm -rf "${STAGING_DIR}"
 #rm -rf "${APP_NAME}.app"
 
 echo 'Signing.\n'
-codesign -s "Developer ID Application: Thomas Hollt (5KQUK3A88M)" "${DMG_FINAL}"
+codesign -s "Developer ID Application: INSERT DEVELOPER ID HERE" "${DMG_FINAL}"
 
 echo 'Done.'
 
