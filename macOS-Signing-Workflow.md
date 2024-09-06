@@ -54,9 +54,9 @@ all following steps are run in the MV_INSTALL/Release folder as indicated above
 3. Resign the app executable\
 `codesign --verbose --force --timestamp --verify --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --entitlements ManiVault\ Studio.app/Contents/Resources/ManiVault\ Studio.entitlements --options runtime ManiVault\ Studio.app/Contents/MacOS/ManiVault\ Studio`
 
-4. Before Signing the plugins add the plugin folder to their path
-`cd Plugins
-ls | xargs -n1 install_name_tool -add_rpath @loader_path`
+4. Before Signing the plugins add the plugin folder to their path\
+`cd Plugins`\
+`ls | xargs -n1 install_name_tool -add_rpath @loader_path`
 
 5. Sign all plugins in one batch\
 `codesign --verbose --force --deep --timestamp -o runtime --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" Plugins/*`
@@ -79,15 +79,14 @@ This will print thje SUBMISSION_ID to the command line
 `xcrun stapler staple ManiVault\ Studio.1.0.0.dmg`
 
 ##### OPEN ISSUES:
-1. The embedded libquazip is missing a .0 at the end of the version
-`mv ManiVault\ Studio.app/Contents/Frameworks/libquazip1-qt6.1.4.dylib ManiVault\ Studio.app/Contents/Frameworks/libquazip1-qt6.1.4.0.dylib
+1. The embedded libquazip is missing a .0 at the end of the version\
+`mv ManiVault\ Studio.app/Contents/Frameworks/libquazip1-qt6.1.4.dylib ManiVault\ Studio.app/Contents/Frameworks/libquazip1-qt6.1.4.0.dylib`
+
 2. Not all Qt frameworks are embedded, needs decision what to do, support part of Qt only or embedd all or external solution (if that is even possible. General solution for plugins with dynamically linked libraries might be needed,too).
-Temporary solution for a fixed set of plugins is to rerun macdeploy with the plugins copied into the app bundle:
-`cp -R Plugins ManiVault\ Studio.app/Contents/Frameworks/MVPlugins
-
-macdeployqt  ManiVault\ Studio.app 
-
-rm -rf ManiVault\ Studio.app/Contents/Frameworks/MVPlugins`
+Temporary solution for a fixed set of plugins is to rerun macdeploy with the plugins copied into the app bundle:\
+`cp -R Plugins ManiVault\ Studio.app/Contents/Frameworks/MVPlugins`\
+`macdeployqt  ManiVault\ Studio.app`\
+`rm -rf ManiVault\ Studio.app/Contents/Frameworks/MVPlugins`
 
 
 
