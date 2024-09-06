@@ -80,9 +80,14 @@ This will print thje SUBMISSION_ID to the command line
 
 ##### OPEN ISSUES:
 1. The embedded libquazip is missing a .0 at the end of the version
-2. Icons are largely not working, likely due to an issue with the fontawesome font
-3. Not all Qt frameworks are embedded, needs decision what to do, support part of Qt only or embedd all or external solution (if that is even possible. General solution for plugins with dynamically linked libraries might be needed,too)
-4. (This might not be an issue but the svg format is missing in qt imageformats plugin)
+`mv ManiVault\ Studio.app/Contents/Frameworks/libquazip1-qt6.1.4.dylib ManiVault\ Studio.app/Contents/Frameworks/libquazip1-qt6.1.4.0.dylib
+2. Not all Qt frameworks are embedded, needs decision what to do, support part of Qt only or embedd all or external solution (if that is even possible. General solution for plugins with dynamically linked libraries might be needed,too).
+Temporary solution for a fixed set of plugins is to rerun macdeploy with the plugins copied into the app bundle:
+`cp -R Plugins ManiVault\ Studio.app/Contents/Frameworks/MVPlugins
+
+macdeployqt  ManiVault\ Studio.app 
+
+rm -rf ManiVault\ Studio.app/Contents/Frameworks/MVPlugins`
 
 
 
