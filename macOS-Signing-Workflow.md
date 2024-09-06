@@ -46,13 +46,13 @@ all following steps are run in the MV_INSTALL/Release folder as indicated above
 
 
 1. Deep signing the app\
-`codesign --verbose --force --deep --timestamp -o runtime --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" ManiVault\ Studio.app`
+`codesign --verbose --force --timestamp --verify --deep --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)"  --entitlements ManiVault\ Studio.app/Contents/Resources/ManiVault\ Studio.entitlements --options runtime ManiVault\ Studio.app`
 
 2. Webengine (see below for entitlements file), this is one line! the entitlements file is expected to be in the same folder in this command\
-`codesign --force --timestamp --verify --verbose --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --entitlements webengine.entitlements --options runtime ManiVault\ Studio.app/Contents/Frameworks/QtWebEngineCore.framework/Helpers/QtWebEngineProcess.app/Contents/MacOS/QtWebEngineProcess`
+`codesign --verbose --force --timestamp --verify --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --entitlements webengine.entitlements --options runtime ManiVault\ Studio.app/Contents/Frameworks/QtWebEngineCore.framework/Helpers/QtWebEngineProcess.app/Contents/MacOS/QtWebEngineProcess`
 
 3. Resign the app executable\
-`codesign --force --timestamp --verify --verbose --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --options runtime ManiVault\ Studio.app/Contents/MacOS/ManiVault\ Studio`
+`codesign --verbose --force --timestamp --verify --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --entitlements ManiVault\ Studio.app/Contents/Resources/ManiVault\ Studio.entitlements --options runtime ManiVault\ Studio.app/Contents/MacOS/ManiVault\ Studio`
 
 4. Sign all plugins in one batch\
 `codesign --verbose --force --deep --timestamp -o runtime --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" Plugins/*`
@@ -84,7 +84,7 @@ This will print thje SUBMISSION_ID to the command line
 
 #### Files embedded for convenience
 
-##### MV_Application.entitlements
+##### MV_Application.entitlements (should be added to the app bundle as under Contents/Resources/ManiVault Studio.entitlements
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -124,6 +124,12 @@ this needs to be available next to the app bundle during step 2 of signing
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
     <key>com.apple.security.cs.disable-executable-page-protection</key>
     <true/>
 </dict>
