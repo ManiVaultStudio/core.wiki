@@ -33,6 +33,7 @@ If you do not already have those (e.g., in your local keychain on your Mac, crea
   https://developer.apple.com/help/account/create-certificates/create-developer-id-certificates
 3. along this process you will need to create a certificate signing request (it is also linked in the description)
   https://developer.apple.com/help/account/create-certificates/create-a-certificate-signing-request
+4. there are some things not fully correct in the build. See Open Issues below and manually fix them before signing.
 
 ##### Signing
 
