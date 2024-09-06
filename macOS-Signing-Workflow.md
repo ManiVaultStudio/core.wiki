@@ -54,11 +54,7 @@ all following steps are run in the MV_INSTALL/Release folder as indicated above
 3. Resign the app executable\
 `codesign --verbose --force --timestamp --verify --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" --entitlements ManiVault\ Studio.app/Contents/Resources/ManiVault\ Studio.entitlements --options runtime ManiVault\ Studio.app/Contents/MacOS/ManiVault\ Studio`
 
-4. Before Signing the plugins add the plugin folder to their path\
-`cd Plugins`\
-`ls | xargs -n1 install_name_tool -add_rpath @loader_path`
-
-5. Sign all plugins in one batch\
+4. Sign all plugins in one batch\
 `codesign --verbose --force --deep --timestamp -o runtime --sign "Developer ID Application: FIRSTNAME LASTNAME (TEAM_ID)" Plugins/*`
 
 ##### Packaging
@@ -87,6 +83,10 @@ Temporary solution for a fixed set of plugins is to rerun macdeploy with the plu
 `cp -R Plugins ManiVault\ Studio.app/Contents/Frameworks/MVPlugins`\
 `macdeployqt  ManiVault\ Studio.app`\
 `rm -rf ManiVault\ Studio.app/Contents/Frameworks/MVPlugins`
+
+3. Some plugins need other plugins but cannot find them. Before Signing add the plugin folder to their `rpath`\
+`cd Plugins`\
+`ls | xargs -n1 install_name_tool -add_rpath @loader_path`
 
 
 
