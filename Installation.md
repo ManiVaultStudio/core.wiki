@@ -7,7 +7,7 @@ You can download ManiVault's source code from the repository on GitHub in any wa
 ## Dependencies
 ManiVault uses [git](https://git-scm.com) and [CMake](https://cmake.org) for version control and as a meta-build system respectively.
 
-The main build dependency that you need to set up is [Qt 6.3.1+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module<sup>[1](#Qt5CompatibilityModule)</sup>.
+The main build dependency that you need to set up is [Qt 6.3.1+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module<sup>[1](#Qt5CompatibilityModule)</sup>. ManiVault plugins might make use of other additional libraries as well, e.g. the [image loader plugin](https://github.com/ManiVaultStudio/Imageloaderplugin) uses the Qt Imaging Formats library.
 
 ManiVault is written in C++17 and requires a compatible compiler:
 * For Windows: [Visual Studio](https://visualstudio.microsoft.com/downloads) 2019 or 2022
