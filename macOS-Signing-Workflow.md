@@ -73,7 +73,7 @@ Using --wait will automatically wait for everything to be finished
 ~2. check status\
 `xcrun notarytool info --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID SUBMISSION_ID`~
 
-3. Once status shows "Accepted": Staple\
+3. ~Once status shows "Accepted":~ Staple\
 `xcrun stapler staple ManiVault\ Studio.1.0.0.dmg`
 
 ##### OPEN ISSUES:
