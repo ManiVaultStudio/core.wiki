@@ -43,7 +43,9 @@ all following steps are run in the MV_INSTALL/Release folder as indicated above
 `TEAM_ID`: 10 digit alphanumeric team id, see your apple developer welcome mail\
 `APPLE_ID`:  apple id used for the developer account (possibly any that is added to that account under appstore connect is also possible, many of the certificate steps above list a required role in the description, that role can be assigned to team members)\
 `PASSWORD`: the password for that apple id (use an app password if two factor is enabled on the apple id)\
-`SUBMISSION_ID`: created by submitting the app for notarization\
+~`SUBMISSION_ID`: created by submitting the app for notarization˜\
+
+It is probably better to use the keychain to setup login credentials as described (here)[https://docs.github.com/en/actions/use-cases-and-examples/deploying/installing-an-apple-certificate-on-macos-runners-for-xcode-development]
 
 
 1. Deep signing the app\
