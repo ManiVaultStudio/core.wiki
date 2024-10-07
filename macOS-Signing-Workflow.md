@@ -66,11 +66,12 @@ Package as dmg with `package.command` script. Run from within the Release folder
 ##### Notarization
 
 1. submit\
-`xcrun notarytool submit --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID ManiVault\ Studio.1.0.0.dmg`
-This will print thje SUBMISSION_ID to the command line
+`xcrun notarytool submit --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID --wait ManiVault\ Studio.1.0.0.dmg`\
+~This will print thje SUBMISSION_ID to the command line~
+Using --wait will automatically wait for everything to be finished
 
-2. check status\
-`xcrun notarytool info --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID SUBMISSION_ID`
+~2. check status\
+`xcrun notarytool info --apple-id APPLE_ID --password PASSWORD --team-id TEAM_ID SUBMISSION_ID`~
 
 3. Once status shows "Accepted": Staple\
 `xcrun stapler staple ManiVault\ Studio.1.0.0.dmg`
