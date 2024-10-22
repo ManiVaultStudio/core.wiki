@@ -28,6 +28,56 @@ Install build dependencies (building infrastructure, Qt packages, zlib):
 sudo apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-5compat-dev qt6-wayland qt6-svg-dev libxkbcommon-dev libtbb-dev fonts-font-awesome
 ```
 
+<details closed>
+   
+<summary>Ubuntu 22.04 (not recommended)</summary>
+
+On Ubuntu 22.04 you'll additionally need `libxkbfile-dev`. 
+```bash
+sudo apt install build-essential libxkbcommon-dev libxkbfile-dev libtbb-dev fonts-font-awesome
+```
+
+Also, the standard repository does not provide Qt 6.3 or a nice modern cmake version. 
+You can install Qt like this, using [aqtinstall](https://github.com/miurahr/aqtinstall):
+```bash
+cd ~
+sudo apt install wget
+mkdir -p ~/miniconda3
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
+bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
+rm ~/miniconda3/miniconda.sh
+~/miniconda3/bin/conda init
+source ~/.bashrc
+conda create -n qt python=3.10 -y
+conda activate qt
+pip install aqtinstall
+aqt list-qt linux desktop --arch 6.3.2
+aqt list-qt linux desktop --modules 6.3.2 gcc_64
+mkdir -p ~/qt6
+aqt install-qt -O ~/qt6 linux desktop 6.3.2 gcc_64 -m all
+echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.3.2/gcc_64/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+```
+
+We might as well build cmake from scratch
+```bash
+cd ~
+sudo apt purge cmake
+mkdir cmake && cd cmake
+mkdir cmake_install
+git clone https://gitlab.kitware.com/cmake/cmake.git
+mv cmake cmake_source
+cd cmake_source
+git checkout v3.30.5
+./bootstrap --prefix=$HOME/cmake/cmake_install
+make && make install
+export PATH=$HOME/cmake/cmake_install/bin:$PATH
+source ~/.bashrc
+```
+
+</details>
+
+
 ## Project configuration
 
 ### Install location
