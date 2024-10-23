@@ -34,7 +34,7 @@ sudo apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-pri
 
 On Ubuntu 22.04 you'll additionally need `libxkbfile-dev libglew-dev`. 
 ```bash
-sudo apt install build-essential libxkbcommon-dev libxkbfile-dev libtbb-dev libglew-dev fonts-font-awesome libgomp1 
+sudo apt install build-essential libxkbcommon-dev libxkbfile-dev libtbb-dev libglew-dev fonts-font-awesome libgomp1 libgl1 libegl1 libcups2 libopengl0 libnss3-dev libasound2-dev libxkbcommon-x11-dev
 ```
 
 Also, the standard repository does not provide Qt 6.3 or a nice modern cmake version. 
