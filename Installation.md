@@ -63,7 +63,7 @@ We might as well build cmake from scratch
 ```bash
 cd ~
 sudo apt purge cmake
-sudo apt install build-essential libssl-dev
+sudo apt install libssl-dev
 mkdir cmake && cd cmake
 mkdir cmake_install
 git clone https://gitlab.kitware.com/cmake/cmake.git
