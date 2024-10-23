@@ -62,7 +62,7 @@ source ~/.bashrc
 We might as well build cmake from scratch
 ```bash
 cd ~
-sudo apt purge cmake
+sudo apt purge cmake -y
 sudo apt install libssl-dev
 mkdir cmake && cd cmake
 mkdir cmake_install
