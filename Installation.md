@@ -71,7 +71,7 @@ cd cmake_source
 git checkout v3.30.5
 ./bootstrap --prefix=$HOME/cmake/cmake_install
 make && make install
-export PATH=$HOME/cmake/cmake_install/bin:$PATH
+echo -e '\n# Custom cmake\nexport PATH=$HOME/cmake/cmake_install/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
