@@ -25,16 +25,16 @@ To fully set up Qt:
 Tried on Ubuntu 23.04 using gcc 12.2.0 and CMake 3.26.4. 
 Install build dependencies (building infrastructure, Qt packages, zlib):
 ```bash
-sudo apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-5compat-dev qt6-wayland qt6-svg-dev libxkbcommon-dev libtbb-dev fonts-font-awesome
+sudo apt install build-essential cmake libgl1-mesa-dev qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-5compat-dev qt6-wayland qt6-svg-dev libxkbcommon-dev libtbb-dev fonts-font-awesome libgomp1 
 ```
 
 <details closed>
    
 <summary>Ubuntu 22.04 (not recommended)</summary>
 
-On Ubuntu 22.04 you'll additionally need `libxkbfile-dev`. 
+On Ubuntu 22.04 you'll additionally need `libxkbfile-dev libglew-dev`. 
 ```bash
-sudo apt install build-essential libxkbcommon-dev libxkbfile-dev libtbb-dev fonts-font-awesome
+sudo apt install build-essential libxkbcommon-dev libxkbfile-dev libtbb-dev libglew-dev fonts-font-awesome libgomp1 
 ```
 
 Also, the standard repository does not provide Qt 6.3 or a nice modern cmake version. 
