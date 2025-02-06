@@ -41,15 +41,13 @@ Also, the standard repository does not provide Qt 6.3 or a nice modern cmake ver
 You can install Qt like this, using [aqtinstall](https://github.com/miurahr/aqtinstall):
 ```bash
 cd ~
-sudo apt install wget
-mkdir -p ~/miniconda3
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
-bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-rm ~/miniconda3/miniconda.sh
-~/miniconda3/bin/conda init
+mkdir micromamba && cd micromamba
+sudo apt install -y curl
+curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba
+./bin/micromamba shell init -s bash -r ~/micromamba
 source ~/.bashrc
-conda create -n qt python=3.10 -y
-conda activate qt
+micromamba create -n qt -y python=3.12
+micromamba activate qt
 pip install aqtinstall
 aqt list-qt linux desktop --arch 6.3.2
 aqt list-qt linux desktop --modules 6.3.2 gcc_64
@@ -63,15 +61,15 @@ We might as well build cmake from scratch
 ```bash
 cd ~
 sudo apt purge cmake -y
-sudo apt install libssl-dev
+sudo apt install -y build-essential gfortran libssl-dev
 mkdir cmake && cd cmake
 mkdir cmake_install
 git clone https://gitlab.kitware.com/cmake/cmake.git
 mv cmake cmake_source
 cd cmake_source
-git checkout v3.30.5
+git checkout v3.31.5
 ./bootstrap --prefix=$HOME/cmake/cmake_install
-make && make install
+make -j4 && make install
 echo -e '\n# Custom cmake\nexport PATH=$HOME/cmake/cmake_install/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
