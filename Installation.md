@@ -7,19 +7,19 @@ You can download ManiVault's source code from the repository on GitHub in any wa
 ## Dependencies
 ManiVault uses [git](https://git-scm.com) and [CMake](https://cmake.org) for version control and as a meta-build system respectively.
 
-The main build dependency that you need to set up is [Qt 6.3.2+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module<sup>[1](#Qt5CompatibilityModule)</sup>. ManiVault plugins might make use of other additional libraries as well, e.g. the [image loader plugin](https://github.com/ManiVaultStudio/Imageloaderplugin) uses the Qt Imaging Formats library.
+The main build dependency that you need to set up is [Qt 6.8.0+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module<sup>[1](#Qt5CompatibilityModule)</sup>. ManiVault plugins might make use of other additional libraries as well, e.g. the [image loader plugin](https://github.com/ManiVaultStudio/Imageloaderplugin) uses the Qt Imaging Formats library.
 
-ManiVault is written in C++17 and requires a compatible compiler:
-* For Windows: [Visual Studio](https://visualstudio.microsoft.com/downloads) 2019 or 2022
+ManiVault is written in C++20 and requires a compatible compiler:
+* For Windows: [Visual Studio](https://visualstudio.microsoft.com/downloads) 2022
 * For Mac: Xcode 12.4 with Apple Clang 12 or newer
-* For Linux: gcc 10 or newer
+* For Linux: gcc 11 or newer
 
 Several build-dependencies are downloaded during the CMake configuration and include: [zlib](https://github.com/madler/zlib), [QuaZip](https://github.com/stachenov/quazip), [Qt-Advanced-Docking-System](https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System) and [biovault_bfloat16](https://github.com/biovault/biovault_bfloat16). These are automatically set up and installed when compiling ManiVault.
 
 ### Windows-specific
 To fully set up Qt:
-- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.3.2\msvc2019_64\`) so that CMake can link ManiVault to Qt for a successful build.
-- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.3.2\msvc2019_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
+- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.8.2\msvc2019_64\`) so that CMake can link ManiVault to Qt for a successful build.
+- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.8.2\msvc2019_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
 
 ### Linux-specific
 Tried on Ubuntu 24.04 using gcc 13.3.0 and CMake 3.28.3. 
@@ -49,11 +49,11 @@ source ~/.bashrc
 micromamba create -n qt -y python=3.12
 micromamba activate qt
 pip install aqtinstall
-aqt list-qt linux desktop --arch 6.3.2
-aqt list-qt linux desktop --modules 6.3.2 gcc_64
+aqt list-qt linux desktop --arch 6.8.2
+aqt list-qt linux desktop --modules 6.8.2 gcc_64
 mkdir -p ~/qt6
-aqt install-qt -O ~/qt6 linux desktop 6.3.2 gcc_64 -m all
-echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.3.2/gcc_64/bin:$PATH' >> ~/.bashrc
+aqt install-qt -O ~/qt6 linux desktop 6.8.2 gcc_64 -m all
+echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.8.2/gcc_64/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -124,4 +124,4 @@ mv ui_MainWindow.h ../Build/
 - ManiVaultStudio might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
 https://pureinfotech.com/set-gpu-app-windows-10/
 
-<a name="Qt5CompatibilityModule">1</a>: especially check for Qt5 Compatibility Module to be available, if not, Quazip won't be available to CMake. Qt5 Compatibility Module is apparently not part of every Qt distribution (e.g., it is not available in the binary distribution of Qt 6.5.2 through the Qt installer)
+<a name="Qt5CompatibilityModule">1</a>: especially check for Qt5 Compatibility Module to be available, if not, Quazip won't be available to CMake.
