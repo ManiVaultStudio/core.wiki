@@ -7,7 +7,7 @@ You can download ManiVault's source code from the repository on GitHub in any wa
 ## Dependencies
 ManiVault uses [git](https://git-scm.com) and [CMake](https://cmake.org) for version control and as a meta-build system respectively.
 
-The main build dependency that you need to set up is [Qt 6.8.0+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel, Qt Positioning and the Qt5 Compatibility Module<sup>[1](#Qt5CompatibilityModule)</sup>. ManiVault plugins might make use of other additional libraries as well, e.g. the [image loader plugin](https://github.com/ManiVaultStudio/Imageloaderplugin) uses the Qt Imaging Formats library.
+The main build dependency that you need to set up is [Qt 6.8.0+](https://www.qt.io/download) with the additional libraries Qt WebEngine, Qt WebChannel and Qt Positioning<sup>[1](#QtPositioning)</sup> <sup>[2](#Qt5CompatibilityModule)</sup>. ManiVault plugins might make use of other additional libraries as well, e.g. the [image loader plugin](https://github.com/ManiVaultStudio/Imageloaderplugin) uses the Qt Imaging Formats library.
 
 ManiVault is written in C++20 and requires a compatible compiler:
 * For Windows: [Visual Studio](https://visualstudio.microsoft.com/downloads) 2022
@@ -18,26 +18,21 @@ Several build-dependencies are downloaded during the CMake configuration and inc
 
 ### Windows-specific
 To fully set up Qt:
-- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.8.2\msvc2019_64\`) so that CMake can link ManiVault to Qt for a successful build.
-- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.8.2\msvc2019_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
+- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.8.3\msvc2022_64\`) so that CMake can link ManiVault to Qt for a successful build.
+- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.8.3\msvc2022_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
 
 ### Linux-specific
 Tried on Ubuntu 24.04 using gcc 13.3.0 and CMake 3.28.3. 
-Install build dependencies (building infrastructure, Qt packages, zlib):
+Install build dependencies (building infrastructure, zlib):
 ```bash
-sudo apt install build-essential cmake qt6-base-dev qt6-base-private-dev qt6-webengine-dev qt6-wayland qt6-svg-dev qt6-5compat-dev zlib1g libgl1-mesa-dev libxkbcommon-dev libtbb-dev libxcursor-dev libxcomposite-dev libxi-dev libnss3-dev libnspr4-dev libfreetype-dev libfontconfig1-dev libxtst-dev libasound2-dev libdbus-1-dev libxkbfile-dev libxcb-cursor0
+sudo apt install build-essential cmake zlib1g libgl1-mesa-dev libxkbcommon-dev libtbb-dev libxcursor-dev libxcomposite-dev libxi-dev libnss3-dev libnspr4-dev libfreetype-dev libfontconfig1-dev libxtst-dev libasound2-dev libdbus-1-dev libxkbfile-dev libxcb-cursor0
 ```
-
+You'll also need to install a newer Qt version since Ubuntu 24.04 only ships [Qt 6.4.2](https://packages.ubuntu.com/noble/qt6-base-dev) from its standard repo:
 <details closed>
    
-<summary>Ubuntu 22.04 (not recommended)</summary>
+<summary>Install Qt 6.8</summary>
 
-On Ubuntu 22.04 you'll additionally need `libxkbfile-dev libglew-dev`. 
-```bash
-sudo apt install build-essential libxkbcommon-dev libxkbfile-dev libtbb-dev libglew-dev fonts-font-awesome libgomp1 libgl1 libegl1 libcups2 libopengl0 libnss3-dev libasound2-dev libxkbcommon-x11-dev
-```
-
-Also, the standard repository does not provide Qt 6.3 or a nice modern cmake version. 
+The standard repository does not provide Qt 6.8 or a nice modern cmake version. 
 You can install Qt like this, using [aqtinstall](https://github.com/miurahr/aqtinstall):
 ```bash
 cd ~
@@ -49,11 +44,11 @@ source ~/.bashrc
 micromamba create -n qt -y python=3.12
 micromamba activate qt
 pip install aqtinstall
-aqt list-qt linux desktop --arch 6.8.2
-aqt list-qt linux desktop --modules 6.8.2 gcc_64
+aqt list-qt linux desktop --arch 6.8.3
+aqt list-qt linux desktop --modules 6.8.3 gcc_64
 mkdir -p ~/qt6
-aqt install-qt -O ~/qt6 linux desktop 6.8.2 gcc_64 -m all
-echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.8.2/gcc_64/bin:$PATH' >> ~/.bashrc
+aqt install-qt -O ~/qt6 linux desktop 6.8.3 gcc_64 -m all
+echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.8.3/gcc_64/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -67,7 +62,7 @@ mkdir cmake_install
 git clone https://gitlab.kitware.com/cmake/cmake.git
 mv cmake cmake_source
 cd cmake_source
-git checkout v3.31.5
+git checkout v3.31.12
 ./bootstrap --prefix=$HOME/cmake/cmake_install
 make -j4 && make install
 echo -e '\n# Custom cmake\nexport PATH=$HOME/cmake/cmake_install/bin:$PATH' >> ~/.bashrc
@@ -121,7 +116,10 @@ Depending on your memory constraints, you can always append `-j N` with e.g. N=4
 uic MainWindow.ui -o ui_MainWindow.h
 mv ui_MainWindow.h ../Build/
 ```
-- ManiVaultStudio might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
+ManiVaultStudio might not run properly on integrated/old graphics hardware (in some cases the application crashes). The solution is to run on high-performance (recent) graphics hardware. The link below demontrates how to do this:
 https://pureinfotech.com/set-gpu-app-windows-10/
 
-<a name="Qt5CompatibilityModule">1</a>: especially check for Qt5 Compatibility Module to be available, if not, Quazip won't be available to CMake.
+---
+
+- <a name="QtPositioning">1</a>: QtPositioning installs the WebEngineWidgets component.
+- <a name="Qt5CompatibilityModule">2</a>: ManiVault versions < `1.5` also depend on the Qt5 Compatibility Module due to an older Quazip version.
