@@ -71,6 +71,10 @@ source ~/.bashrc
 
 </details>
 
+### macOS-specific
+
+Note: macOS 26 Tahoe requires Qt 6.9.3 or later
+
 
 ## Project configuration
 
