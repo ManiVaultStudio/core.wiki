@@ -30,9 +30,9 @@ sudo apt install build-essential cmake zlib1g libgl1-mesa-dev libxkbcommon-dev l
 You'll also need to install a newer Qt version since Ubuntu 24.04 only ships [Qt 6.4.2](https://packages.ubuntu.com/noble/qt6-base-dev) from its standard repo:
 <details closed>
    
-<summary>Install Qt 6.8</summary>
+<summary>Install Qt 6.10</summary>
 
-The standard repository does not provide Qt 6.8 or a nice modern cmake version. 
+The standard repository might not provide the exact dependency versions we want. 
 You can install Qt like this, using [aqtinstall](https://github.com/miurahr/aqtinstall):
 ```bash
 cd ~
@@ -41,14 +41,14 @@ sudo apt install -y curl
 curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba
 ./bin/micromamba shell init -s bash -r ~/micromamba
 source ~/.bashrc
-micromamba create -n qt -y python=3.12
+micromamba create -n qt -y python=3.13
 micromamba activate qt
 pip install aqtinstall
-aqt list-qt linux desktop --arch 6.8.3
-aqt list-qt linux desktop --modules 6.8.3 gcc_64
+aqt list-qt linux desktop --arch 6.10.3
+aqt list-qt linux desktop --modules 6.10.3 gcc_64
 mkdir -p ~/qt6
-aqt install-qt -O ~/qt6 linux desktop 6.8.3 gcc_64 -m all
-echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.8.3/gcc_64/bin:$PATH' >> ~/.bashrc
+aqt install-qt -O ~/qt6 linux desktop 6.10.3 gcc_64 -m all
+echo -e '\n# Custom qt\nexport PATH=$HOME/qt6/6.10.3/gcc_64/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
