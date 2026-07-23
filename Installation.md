@@ -18,8 +18,8 @@ Several build-dependencies are downloaded during the CMake configuration and inc
 
 ### Windows-specific
 To fully set up Qt:
-- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.8.3\msvc2022_64\`) so that CMake can link ManiVault to Qt for a successful build.
-- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.8.3\msvc2022_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
+- Add a `QT_DIR` environment variable to your Qt install path (e.g. `C:\Qt\6.10.3\msvc2022_64\`) so that CMake can link ManiVault to Qt for a successful build.
+- Add the location of the installed Qt libraries (e.g. `C:\Qt\6.10.3\msvc2022_64\bin`) to the user or system path variable so that the installed .exe might find these runtime libraries when you start it.
 
 ### Linux-specific
 Tried on Ubuntu 24.04 using gcc 13.3.0 and CMake 3.28.3. 
@@ -73,8 +73,7 @@ source ~/.bashrc
 
 ### macOS-specific
 
-Note: macOS 26 Tahoe requires Qt 6.9.3 or later
-
+Note: macOS 26 Tahoe requires Qt 6.9.3 or later.
 
 ## Project configuration
 
